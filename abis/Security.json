@@ -80,6 +80,25 @@
       "constant": true,
       "inputs": [
         {
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "isExcludedFromFunds",
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "payable": false,
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "constant": true,
+      "inputs": [
+        {
           "name": "_owner",
           "type": "address"
         }
@@ -492,6 +511,23 @@
       ],
       "name": "SnapshotUnschedule",
       "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "name": "holder",
+          "type": "address",
+          "indexed": true
+        },
+        {
+          "name": "excluded",
+          "type": "bool",
+          "indexed": false
+        }
+      ],
+      "name": "FundsExclusion",
+      "type": "event",
+      "anonymous": false
     },
     {
       "anonymous": false,
@@ -916,6 +952,24 @@
       ],
       "payable": false,
       "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "constant": false,
+      "inputs": [
+        {
+          "name": "holder",
+          "type": "address"
+        },
+        {
+          "name": "excluded",
+          "type": "bool"
+        }
+      ],
+      "name": "excludeFromFunds",
+      "outputs": [],
+      "payable": false,
+      "stateMutability": "nonpayable",
       "type": "function"
     },
     {

@@ -299,7 +299,7 @@ templates:
           file: ./abis/CorporateActions.json
       eventHandlers:
         - event: Vote(indexed address,address,uint256,bool)
-          handler: handleBallot
+          handler: handleBallots
         - event: Resolution(indexed address,uint256,string,bool)
           handler: handleResolutions
         - event: SnapshotSchedule(indexed address,uint256,uint256)

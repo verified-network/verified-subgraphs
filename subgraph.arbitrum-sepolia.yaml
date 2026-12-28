@@ -1,4 +1,4 @@
-specVersion: 0.0.2
+specVersion: 0.0.4
 description: The Verified Wallet is for issuers and investors of tokenized securities.
 repository: https://github.com/verified-network/verified-graph
 schema:
@@ -13,7 +13,7 @@ dataSources:
       startBlock: 35333821
     mapping:
       kind: ethereum/events
-      apiVersion: 0.0.5
+      apiVersion: 0.0.6
       language: wasm/assemblyscript
       file: ./src/mappings/factory.ts
       entities:
@@ -37,7 +37,7 @@ dataSources:
       startBlock: 35333817
     mapping:
       kind: ethereum/events
-      apiVersion: 0.0.5
+      apiVersion: 0.0.6
       language: wasm/assemblyscript
       file: ./src/mappings/client.ts
       entities:
@@ -62,7 +62,7 @@ dataSources:
       startBlock: 34473710
     mapping:
       kind: ethereum/events
-      apiVersion: 0.0.5
+      apiVersion: 0.0.6
       language: wasm/assemblyscript
       file: ./src/mappings/liquidity.ts
       entities:
@@ -78,7 +78,7 @@ dataSources:
         - name: Liquidity
           file: ./abis/Liquidity.json
       eventHandlers:
-        - event: SupportToken(indexed address,string)
+        - event: SupportToken(indexed address,string,address)
           handler: handleSupportedToken
         - event: RegisterPlatform(indexed address,bytes32)
           handler: handlePlatformRegistration
@@ -105,7 +105,7 @@ dataSources:
       startBlock: 34476039
     mapping:
       kind: ethereum/events
-      apiVersion: 0.0.5
+      apiVersion: 0.0.6
       language: wasm/assemblyscript
       file: ./src/mappings/distribution.ts
       entities:
@@ -126,7 +126,7 @@ dataSources:
       startBlock: 35334115
     mapping:
       kind: ethereum/events
-      apiVersion: 0.0.5
+      apiVersion: 0.0.6
       language: wasm/assemblyscript
       file: ./src/mappings/primaries.ts
       entities:
@@ -167,7 +167,7 @@ dataSources:
       startBlock: 35334121
     mapping:
       kind: ethereum/events
-      apiVersion: 0.0.5
+      apiVersion: 0.0.6
       language: wasm/assemblyscript
       file: ./src/mappings/secondaries.ts
       entities:
@@ -196,7 +196,7 @@ dataSources:
       startBlock: 35334128
     mapping:
       kind: ethereum/events
-      apiVersion: 0.0.5
+      apiVersion: 0.0.6
       language: wasm/assemblyscript
       file: ./src/mappings/margintrades.ts
       entities:
@@ -212,7 +212,7 @@ dataSources:
       eventHandlers:
         - event: tradeSettled(indexed bytes32,address,address,uint256,address,address,uint256,bytes32,bytes32,uint256,uint256)
           handler: handleTrades
-        - event: subscribers(address,address,indexed address,uint256,address,uint256,bytes32,uint256)
+        - event: subscribers(address,indexed address,uint256,address,uint256,uint256,bytes32,uint256)
           handler: handleTraders
         - event: closures(indexed bytes32,address,uint256)
           handler: handleClosures
@@ -220,7 +220,7 @@ dataSources:
           handler: handleFeeCollections
         - event: collateral(bytes32,indexed address,address,int256,uint256)
           handler: handleMarginCollateral
-        - event: PnLSettled(indexed address,address,address,int256,int256,int256,uint256)
+        - event: PnLSettled(bytes32,indexed address,address,address,int256,int256,int256,int256,uint256)
           handler: handleMarginSettlements
   - kind: ethereum/contract
     name: Factory
@@ -231,7 +231,7 @@ dataSources:
       startBlock: 264748383
     mapping:
       kind: ethereum/events
-      apiVersion: 0.0.5
+      apiVersion: 0.0.6
       language: wasm/assemblyscript
       file: ./src/mappings/factory.ts
       entities:
@@ -250,30 +250,31 @@ dataSources:
   #  name: VerifiedMarkets
   #  network: arbitrum-sepolia
   #  source:
-  #    address: ''
-  #    abi: VerifiedMarkets
-  #    startBlock: 9484074
+  #   address: ''
+  #   abi: VerifiedMarkets
+  #   startBlock: 9484074
   #  mapping:
-  #    kind: ethereum/events
-  #    apiVersion: 0.0.5
-  #    language: wasm/assemblyscript
-  #    file: ./src/mappings/collateralizedloans.ts
-  #    entities:
-  #      - RWA
-  #      - Collateral
-  #      - CompoundLoans
-  #    abis:
-  #      - name: VerifiedMarkets
-  #        file: ./abis/VerifiedMarkets.json
-  #    eventHandlers:
-  #      - event: NewRWA(indexed address,indexed address,address,address,uint256,string,uint256,uint256,uint256)
-  #        handler: handleNewRWA
-  #      - event: PostedCollateral(indexed address,indexed address,address,uint256)
-  #        handler: handleCollateral
-  #      - event: Borrowed(indexed address,indexed address,uint256)
-  #        handler: handleBorrowing
-  #      - event: Repaid(indexed address,indexed address,uint256)
-  #        handler: handleRepayment
+  #   kind: ethereum/events
+  #   apiVersion: 0.0.6
+  #   language: wasm/assemblyscript
+  #   file: ./src/mappings/collateralizedloans.ts
+  #   entities:
+  #     - RWA
+  #     - Collateral
+  #     - CollaterizedLoan
+  #     - CollaterizedLoanRepayment
+  #   abis:
+  #     - name: VerifiedMarkets
+  #       file: ./abis/VerifiedMarkets.json
+  #   eventHandlers:
+  #     - event: NewRWA(indexed address,indexed address,address,address,uint256,string,uint256,uint256,uint256)
+  #       handler: handleNewRWA
+  #     - event: PostedCollateral(indexed address,indexed address,address,uint256)
+  #       handler: handleCollateral
+  #     - event: Borrowed(indexed address,indexed address,uint256,address)
+  #       handler: handleBorrowing
+  #     - event: Repaid(indexed address,indexed address,uint256,address)
+  #       handler: handleRepayment
 templates:
   - kind: ethereum/contract
     name: Security
@@ -282,7 +283,7 @@ templates:
       abi: Security
     mapping:
       kind: ethereum/events
-      apiVersion: 0.0.5
+      apiVersion: 0.0.6
       language: wasm/assemblyscript
       entities:
         - Security
@@ -314,7 +315,7 @@ templates:
       abi: Cash
     mapping:
       kind: ethereum/events
-      apiVersion: 0.0.5
+      apiVersion: 0.0.6
       language: wasm/assemblyscript
       entities:
         - User
@@ -343,7 +344,7 @@ templates:
       abi: Bond
     mapping:
       kind: ethereum/events
-      apiVersion: 0.0.5
+      apiVersion: 0.0.6
       language: wasm/assemblyscript
       entities:
         - User
