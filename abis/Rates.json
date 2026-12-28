@@ -3,6 +3,11 @@
   "abi": [
     {
       "inputs": [],
+      "type": "constructor",
+      "stateMutability": "nonpayable"
+    },
+    {
+      "inputs": [],
       "name": "InvalidInitialization",
       "type": "error"
     },
@@ -10,6 +15,47 @@
       "inputs": [],
       "name": "NotInitializing",
       "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "exempt",
+          "type": "bool"
+        }
+      ],
+      "name": "FeeExemptionSet",
+      "type": "event",
+      "anonymous": false
     },
     {
       "anonymous": false,
@@ -25,11 +71,95 @@
       "type": "event"
     },
     {
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event",
+      "anonymous": false
+    },
+    {
       "inputs": [],
-      "name": "initialize",
+      "name": "MAX_FEE",
+      "type": "function",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "type": "function",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "type": "function",
       "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
+      "stateMutability": "nonpayable"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "type": "function",
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_owner",
+          "type": "address"
+        }
+      ],
+      "name": "initialize",
+      "type": "function",
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "setOwner",
+      "type": "function",
+      "outputs": [],
+      "stateMutability": "nonpayable"
     },
     {
       "inputs": [
@@ -63,6 +193,7 @@
         }
       ],
       "name": "getFee",
+      "type": "function",
       "outputs": [
         {
           "internalType": "uint256",
@@ -70,9 +201,7 @@
           "type": "uint256"
         }
       ],
-      "stateMutability": "view",
-      "type": "function",
-      "constant": true
+      "stateMutability": "view"
     },
     {
       "inputs": [
@@ -101,8 +230,22 @@
       "type": "function"
     },
     {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_distributor",
+          "type": "address"
+        }
+      ],
+      "name": "setDistributor",
+      "type": "function",
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
       "inputs": [],
       "name": "getFeeToSetter",
+      "type": "function",
       "outputs": [
         {
           "internalType": "address",
@@ -110,13 +253,12 @@
           "type": "address"
         }
       ],
-      "stateMutability": "view",
-      "type": "function",
-      "constant": true
+      "stateMutability": "view"
     },
     {
       "inputs": [],
       "name": "getCustodian",
+      "type": "function",
       "outputs": [
         {
           "internalType": "address",
@@ -124,9 +266,57 @@
           "type": "address"
         }
       ],
-      "stateMutability": "view",
+      "stateMutability": "view"
+    },
+    {
+      "inputs": [],
+      "name": "getDistributor",
       "type": "function",
-      "constant": true
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "exempt",
+          "type": "bool"
+        }
+      ],
+      "name": "setFeeExempt",
+      "type": "function",
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "isFeeExempt",
+      "type": "function",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view"
     }
   ]
 }
